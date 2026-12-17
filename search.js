@@ -228,13 +228,53 @@
   }
 
   const rows = [...board.querySelectorAll('tbody tr')].filter(row => row.cells.length === 7);
+  const rowText = new Map(rows.map(row => [row, row.textContent.toLowerCase()]));
+
+  // Both list pages use the same reference ID, sometimes followed by /OPEN_MORE.
+  const notices = new Map();
+  for (const row of rows) {
+    const link = row.cells[0].querySelector('a[href]');
+    const id = link?.pathname.match(/^\/Indexes\/viewLiveTenderDetails\/(\d+)(?:\/|$)/)?.[1];
+    if (!id || link.origin !== location.origin) continue;
+    const key = 'viewed:' + id;
+    notices.set(key, row);
+    link.addEventListener('click', () => {
+      markViewed(key);
+      chrome.storage.local.set({[key]: true});
+    });
+  }
+
+  function markViewed(key) {
+    const row = notices.get(key);
+    if (!row || row.classList.contains('philgeps-viewed')) return;
+    row.classList.add('philgeps-viewed');
+    const badge = document.createElement('span');
+    badge.className = 'philgeps-badge';
+    badge.textContent = '✓ Viewed';
+    row.cells[0].append(badge);
+  }
+
+  function restoreViewed() {
+    chrome.storage.local.get([...notices.keys()]).then(saved => {
+      Object.keys(saved).forEach(markViewed);
+    });
+  }
+
+  restoreViewed();
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restoreViewed();
+  });
+  chrome.storage.local.onChanged.addListener(changes => {
+    Object.keys(changes).forEach(markViewed);
+  });
+
   const local = get('#local input');
   get('#local').hidden = !rows.length;
   local.oninput = () => {
     const words = local.value.toLowerCase().trim().split(/\s+/);
     let count = 0;
     for (const row of rows) {
-      const text = row.textContent.toLowerCase();
+      const text = rowText.get(row);
       const match = words.every(word => text.includes(word));
       row.style.display = match ? '' : 'none';
       if (match) count++;

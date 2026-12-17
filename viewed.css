@@ -1,0 +1,13 @@
+.responsive-card-table tr.philgeps-viewed > td {
+  background-color: #e4f6ed !important;
+}
+.responsive-card-table tr.philgeps-viewed > td:first-child {
+  box-shadow: inset 4px 0 #138358;
+}
+.responsive-card-table .philgeps-badge {
+  display: block;
+  margin-top: 4px;
+  font: 600 12px/1.5 system-ui, sans-serif;
+  color: #095c3d;
+  white-space: nowrap;
+}

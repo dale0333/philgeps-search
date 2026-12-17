@@ -2,7 +2,8 @@
   "manifest_version": 3,
   "name": "Open Opportunities for PhilGEPS",
   "description": "Search public opportunities by keyword, category, agency or reference and refine the displayed results. Independent extension.",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "permissions": ["storage"],
   "content_scripts": [{
     "matches": [
       "https://philgeps.gov.ph/",
@@ -11,6 +12,11 @@
       "https://philgeps.gov.ph/indexes/view-more-open-tenders*",
       "https://philgeps.gov.ph/indexes/index*"
     ],
-    "js": ["search.js"]
+    "js": ["search.js"],
+    "css": ["viewed.css"]
+  }, {
+    "matches": ["https://philgeps.gov.ph/Indexes/viewLiveTenderDetails/*"],
+    "js": ["notice.js"],
+    "run_at": "document_start"
   }]
 }

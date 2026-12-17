@@ -14,3 +14,9 @@ Detailed Search and By Agency use the main bulletin board, which displays up to 
 Filter this page narrows only the displayed rows. All words must occur somewhere in a row, in any order. Clear returns to the main board. Show original search restores the portal controls, including delivery area on View More.
 
 The extension sends searches directly to PhilGEPS. It has no analytics or external services. Removing it at chrome://extensions and refreshing restores the standard page.
+
+## Viewed notices
+
+Opening a notice marks its row light green with a ✓ Viewed badge. The extension remembers reference numbers locally in this Chrome profile, including notices opened in another tab. Clear resets search filters and keeps the markers. Earlier browsing history is not imported. Removing the extension clears its saved markers.
+
+To update an unpacked installation, replace the files in the existing extension folder, click Reload for Open Opportunities for PhilGEPS at chrome://extensions, then refresh the bulletin board.
